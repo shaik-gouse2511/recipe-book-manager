@@ -173,6 +173,7 @@ function RecipeDetails({ recipe, onClose, onEdit }) {
 
 export default function App() {
   const [recipes, setRecipes] = useState([]);
+  const [categories, setCategories] = useState([]);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
   const [searchText, setSearchText] = useState("");
@@ -199,11 +200,18 @@ export default function App() {
     }
   }
 
+  async function loadCategories() {
+    try {
+      setCategories(await request("/recipes/categories"));
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
   useEffect(() => {
     loadRecipes("", "");
+    loadCategories();
   }, []);
-
-  const categories = [...new Set(recipes.map((recipe) => recipe.category))].sort();
 
   async function saveRecipe(payload) {
     setSaving(true);
@@ -223,7 +231,7 @@ export default function App() {
       setFormOpen(false);
       setEditing(null);
       setSelected(null);
-      await loadRecipes();
+      await Promise.all([loadRecipes(), loadCategories()]);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -237,7 +245,7 @@ export default function App() {
     try {
       await request(`/recipes/${recipe._id}`, { method: "DELETE" });
       if (selected?._id === recipe._id) setSelected(null);
-      await loadRecipes();
+      await Promise.all([loadRecipes(), loadCategories()]);
     } catch (err) {
       setError(err.message);
     }

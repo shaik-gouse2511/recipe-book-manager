@@ -4,6 +4,15 @@ import Recipe from "../models/Recipe.js";
 
 const router = Router();
 
+router.get("/categories", async (_req, res, next) => {
+  try {
+    const categories = await Recipe.distinct("category");
+    res.json(categories.sort((a, b) => a.localeCompare(b)));
+  } catch (error) {
+    next(error);
+  }
+});
+
 router.get("/", async (req, res, next) => {
   try {
     const { q = "", category = "" } = req.query;

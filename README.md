@@ -42,6 +42,7 @@ Each recipe contains a name, description, category, preparation time, servings, 
 | Method | Endpoint | Purpose |
 | --- | --- | --- |
 | GET | `/api/recipes` | List recipes; optional `q` and `category` query parameters |
+| GET | `/api/recipes/categories` | List available recipe categories |
 | GET | `/api/recipes/:id` | Get one recipe |
 | POST | `/api/recipes` | Create a recipe |
 | PUT | `/api/recipes/:id` | Update a recipe |
@@ -72,6 +73,10 @@ Requirements: Node.js 20 or newer and a running MongoDB instance (local or hoste
 4. Open the Vite URL shown in the client terminal (usually `http://localhost:5173`).
 
 The API listens on port `5000` by default. To use a different API URL in the client, set `VITE_API_URL` (for example, `http://localhost:5000/api`) in `client/.env`.
+
+### Screenshots
+
+Full-page screenshots of the app and its create, read, update, delete, search, and category-filter flows are in [`output/`](output/README.md).
 
 ### Scope and future enhancements
 
